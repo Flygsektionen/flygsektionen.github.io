@@ -5,6 +5,7 @@ import { translations, Language } from '@/local';
 import { budgetManagers } from '@/local/budgetStructure';
 import { generateMyntPDF, generatePrivatePDF } from '@/local/pdfScripts';
 import { dateTime } from '@pdfme/schemas';
+import Hint from '@/components/Hint';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -231,7 +232,7 @@ export default function Home() {
 
         <div className='form flex flex-col min-w-9/12 self-center item-center'>
 
-          <div className='flex flex-col self-center items-center pt-5'>
+          <div className='flex flex-row self-center items-center justify-center pt-5'>
             <input
               type="text"
               value={name}
@@ -240,21 +241,28 @@ export default function Home() {
               className="text_field"
               //className="px-4 py-2 min-w-1/2 border text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
               />
+            <Hint text={t.hint.name} />
           </div>
 
           {name && (
             <div className='Verificaton_Type min-w-full max-h-10 flex items-center self-center justify-around m-2 py-1 max-md:mt-6 max-md:mb-4'>
-              <button
-                type="button"
-                onClick={(e) => set_V_Type("Mynt")}
-                className="button_common"
-              > {t.myntButton} </button>
+              <span className='flex items-center'>
+                <button
+                  type="button"
+                  onClick={(e) => set_V_Type("Mynt")}
+                  className="button_common"
+                > {t.myntButton} </button>
+                <Hint text={t.hint.myntButton} />
+              </span>
 
-              <button
-                type="button"
-                onClick={(e) => set_V_Type("Privat")}
-                className="button_common"
-              > {t.privatButton} </button>
+              <span className='flex items-center'>
+                <button
+                  type="button"
+                  onClick={(e) => set_V_Type("Privat")}
+                  className="button_common"
+                > {t.privatButton} </button>
+                <Hint text={t.hint.privatButton} />
+              </span>
             </div>
           )}
 
@@ -280,6 +288,7 @@ export default function Home() {
                   <option value="KBM">KBM</option>
                   <option value="EKO">EKO</option>
                 </select>
+                <Hint text={t.hint.myntCard} />
               </div>
             </div>
           )}
@@ -290,14 +299,17 @@ export default function Home() {
                 {V_Type}
               </p>
 
-              <input
-                type="text"
-                value={bankName}
-                onChange={(e) => setBankName(e.target.value)}
-                placeholder={t.bankName}
-                className="text_field mt-1"
-                //className="px-4 py-2 min-w-1/2 border mt-2 text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
-              />
+              <div className='flex flex-row items-center justify-center mt-1'>
+                <input
+                  type="text"
+                  value={bankName}
+                  onChange={(e) => setBankName(e.target.value)}
+                  placeholder={t.bankName}
+                  className="text_field"
+                  //className="px-4 py-2 min-w-1/2 border mt-2 text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
+                />
+                <Hint text={t.hint.bankName} />
+              </div>
 
               {bankName && (
                 <div className='flex flex-row justify-center mt-1'>
@@ -314,6 +326,7 @@ export default function Home() {
                     className="text_field max-w-1/5"
                     //className="px-4 py-2 max-w-1/5 mr-2 border text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
                   />
+                  <Hint text={t.hint.clearing} />
 
                   <input
                     type="text"
@@ -328,6 +341,7 @@ export default function Home() {
                     className="text_field min-w-3/5"
                     //className="px-4 py-2 min-w-3/5 border border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
                   />
+                  <Hint text={t.hint.bankNr} />
                 </div>
               )}
 
@@ -357,6 +371,7 @@ export default function Home() {
               <p className='flex pl-2'>
                 {t.valuta}
               </p>
+              <Hint text={t.hint.ammount} />
             </div>
 
             {ammount && (
@@ -384,6 +399,7 @@ export default function Home() {
                     className="hidden"
                   />
                 </label>
+                <Hint text={t.hint.upload} />
               </div>
             )}
 
@@ -425,6 +441,7 @@ export default function Home() {
                   className="text_field min-w-1/4"
                   //className="px-4 py-2 border border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300"
                 />
+                <Hint text={t.hint.purchased} />
               </div>
             )}
 
@@ -439,8 +456,9 @@ export default function Home() {
 
               <div className='min-w-full flex stack_or_row self-center items-center justify-around mb-2'>
                 <div className='flex flex-col min-w-2/5 self-center items-center justify-center'>
-                  <p className='flex self-center'>
+                  <p className='flex self-center items-center'>
                     {t.budChief}
+                    <Hint text={t.hint.budgetManager} />
                   </p>
                   <p className='flex self-center text-xs'>
                     {t.buyIfUCan}
@@ -464,8 +482,9 @@ export default function Home() {
                 </div>
 
                 <div className='flex flex-col min-w-3/5 self-center items-center justify-center'>
-                  <p className='flex self-center'>
+                  <p className='flex self-center items-center'>
                     {t.descritionTitle}
+                    <Hint text={t.hint.descrition} />
                   </p>
                   <p className='flex self-center text-xs'>
                     {t.mandatory}
