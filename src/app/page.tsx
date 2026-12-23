@@ -22,6 +22,13 @@ export default function Home() {
   const [clearing, setClearing] = useState("");
   const [bankNum, setBankNr] = useState("");
 
+  // Keeps digits, spaces and dashes (anything else, e.g. from pasted text, is dropped).
+  // Returns null if the value has more than maxDigits digits.
+  const cleanAccountInput = (value: string, maxDigits: number) => {
+    const cleaned = value.replace(/\s/g, " ").replace(/[^\d -]/g, "");
+    return cleaned.replace(/\D/g, "").length <= maxDigits ? cleaned : null;
+  };
+
   const [ammount, setAmmount] = useState("");
   const [purchaseDate, setPurchaseDate] = useState(""); 
 
@@ -296,11 +303,11 @@ export default function Home() {
                 <div className='flex flex-row justify-center mt-1'>
                   <input
                     type="text"
-                    maxLength={5}
                     value={clearing}
                     onChange={(e) => {
-                      if (/^\d*$/.test(e.target.value)) {
-                        setClearing(e.target.value);
+                      const cleaned = cleanAccountInput(e.target.value, 5);
+                      if (cleaned !== null) {
+                        setClearing(cleaned);
                       }
                     }}
                     placeholder={t.clearing}
@@ -310,11 +317,11 @@ export default function Home() {
 
                   <input
                     type="text"
-                    maxLength={12}
                     value={bankNum}
                     onChange={(e) => {
-                      if (/^\d*$/.test(e.target.value)) {
-                        setBankNr(e.target.value);
+                      const cleaned = cleanAccountInput(e.target.value, 12);
+                      if (cleaned !== null) {
+                        setBankNr(cleaned);
                       }
                     }}
                     placeholder={t.bankNr}
