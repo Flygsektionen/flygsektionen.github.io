@@ -37,4 +37,21 @@ export const sv = {
   generating: "Generererererar...",
   sharePDF: "Dela PDF",
   downloadPDF: "Ladda ner PDF",
+
+  // Texter som visas när man håller över (eller trycker på) "i"-markören vid varje fält.
+  // Sätt en text till "" för att dölja den markören.
+  hint: {
+    name: "Ditt för- och efternamn, så som det ska stå på verifikatet.",
+    myntButton: "Välj detta om du betalade med ett av sektionens Mynt-kort.",
+    privatButton: "Välj detta om du betalade med egna pengar och vill få tillbaka dem till ditt bankkonto.",
+    myntCard: "Det av sektionens Mynt-kort som användes vid köpet.",
+    bankName: "Banken dit du vill få pengarna, t.ex. Swedbank eller Nordea.",
+    clearing: "Bankens clearingnummer, 4–5 siffror (t.ex. 8327-9). Finns i din bankapp.",
+    bankNr: "Ditt kontonummer, utan clearingnumret. Mellanslag och bindestreck går bra.",
+    ammount: "Totalbeloppet du betalade, i kronor. Använd punkt eller komma för ören, t.ex. 149,90.",
+    upload: "Ladda upp en bild eller PDF per kvitto. En PDF med flera sidor räknas som ett kvitto.",
+    purchased: "Datumet då köpet gjordes, så som det står på kvittot.",
+    budgetManager: "Den som ansvarar för budgeten som köpet hör till. Lämna tomt om du inte vet.",
+    descrition: "Beskriv vad som köptes och varför, t.ex. \"Fika till styrelsemötet 12/3\".",
+  },
 };
