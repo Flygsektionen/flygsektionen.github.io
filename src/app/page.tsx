@@ -297,7 +297,7 @@ export default function Home() {
           )}
 
           {name && (
-            <div className='Verificaton_Type min-w-full max-h-10 flex items-center self-center justify-around m-2 py-1 max-md:mt-6 max-md:mb-4'>
+            <div className='Verificaton_Type min-w-full max-h-10 flex items-center self-center justify-around m-2 py-1 max-md:mt-6 max-md:mb-4 max-[360px]:flex-col max-[360px]:max-h-none max-[360px]:gap-2'>
               <span className='flex items-center'>
                 <button
                   type="button"
@@ -364,36 +364,41 @@ export default function Home() {
               </div>
 
               {bankName && (
-                <div className='flex flex-row justify-center mt-1'>
-                  <input
-                    type="text"
-                    value={clearing}
-                    onChange={(e) => {
-                      const cleaned = cleanAccountInput(e.target.value, 5);
-                      if (cleaned !== null) {
-                        setClearing(cleaned);
-                      }
-                    }}
-                    placeholder={t.clearing}
-                    className="text_field max-w-1/5"
-                    //className="px-4 py-2 max-w-1/5 mr-2 border text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
-                  />
-                  <Hint text={t.hint.clearing} />
+                // Stacked on phones. From md and up the inner divs are display: contents, so it is one row
+                <div className='flex flex-col items-center gap-1 mt-1 md:flex-row md:items-stretch md:justify-center md:gap-0'>
+                  <div className='flex items-center md:contents'>
+                    <input
+                      type="text"
+                      value={clearing}
+                      onChange={(e) => {
+                        const cleaned = cleanAccountInput(e.target.value, 5);
+                        if (cleaned !== null) {
+                          setClearing(cleaned);
+                        }
+                      }}
+                      placeholder={t.clearing}
+                      className="text_field min-w-0 md:min-w-auto md:max-w-1/5"
+                      //className="px-4 py-2 max-w-1/5 mr-2 border text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
+                    />
+                    <Hint text={t.hint.clearing} />
+                  </div>
 
-                  <input
-                    type="text"
-                    value={bankNum}
-                    onChange={(e) => {
-                      const cleaned = cleanAccountInput(e.target.value, 12);
-                      if (cleaned !== null) {
-                        setBankNr(cleaned);
-                      }
-                    }}
-                    placeholder={t.bankNr}
-                    className="text_field min-w-3/5"
-                    //className="px-4 py-2 min-w-3/5 border border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
-                  />
-                  <Hint text={t.hint.bankNr} />
+                  <div className='flex items-center md:contents'>
+                    <input
+                      type="text"
+                      value={bankNum}
+                      onChange={(e) => {
+                        const cleaned = cleanAccountInput(e.target.value, 12);
+                        if (cleaned !== null) {
+                          setBankNr(cleaned);
+                        }
+                      }}
+                      placeholder={t.bankNr}
+                      className="text_field min-w-0 md:min-w-3/5"
+                      //className="px-4 py-2 min-w-3/5 border border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
+                    />
+                    <Hint text={t.hint.bankNr} />
+                  </div>
                 </div>
               )}
 
