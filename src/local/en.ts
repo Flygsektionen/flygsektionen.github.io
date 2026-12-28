@@ -6,6 +6,9 @@ export const en = {
   welcome: "YOU look like you want to fill in a verification! Answer the questions below and the verification will be created for you :)",
 
   enterName: "Name & surname",
+
+  remember: "Remember my details on this device",
+  rememberInfo: "Your name and bank details are only saved in your browser, not by the chapter. Untick to delete them.",
   
   myntButton: "Mynt verification",
   privatButton: "Private verification",
@@ -42,6 +45,7 @@ export const en = {
   // Set a text to "" to hide that marker.
   hint: {
     name: "Your first and last name, as it should appear on the verification.",
+    remember: "Only save your own details, and not on a shared computer. After 12 months without use they are deleted the next time the page is opened. iPhone: add the page to your home screen first and fill it in there, otherwise Safari clears the details after 7 days.",
     myntButton: "Choose this if you paid with one of the chapter's Mynt cards.",
     privatButton: "Choose this if you paid with your own money and want it paid back to your bank account.",
     myntCard: "The chapter's Mynt card that was used for the purchase.",
