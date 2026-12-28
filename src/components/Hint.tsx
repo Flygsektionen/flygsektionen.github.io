@@ -19,11 +19,13 @@ export default function Hint({ text }: { text: string }) {
       return;
     }
     const margin = 8;
+    // Not window.innerWidth: on Android it grows when the bubble itself sticks out of the screen
+    const screenWidth = document.documentElement.clientWidth;
     const rect = bubbleRef.current.getBoundingClientRect();
     const left = rect.left - shiftX;
     const right = rect.right - shiftX;
     if (left < margin) setShiftX(margin - left);
-    else if (right > window.innerWidth - margin) setShiftX(window.innerWidth - margin - right);
+    else if (right > screenWidth - margin) setShiftX(screenWidth - margin - right);
     else setShiftX(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, text]);

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { translations, Language } from '@/local';
 import { budgetManagers } from '@/local/budgetStructure';
 import { generateMyntPDF, generatePrivatePDF } from '@/local/pdfScripts';
+import { loadDetails, saveDetails, clearDetails } from '@/local/savedDetails';
 import { dateTime } from '@pdfme/schemas';
 import Hint from '@/components/Hint';
 
@@ -22,6 +23,30 @@ export default function Home() {
   const [bankName, setBankName] = useState("");
   const [clearing, setClearing] = useState("");
   const [bankNum, setBankNr] = useState("");
+
+  const [remember, setRemember] = useState(false);
+
+  // Fill in saved details. Done in an effect since the page is pre-rendered at build time,
+  // where there is no browser storage to read from.
+  useEffect(() => {
+    const saved = loadDetails();
+    if (!saved) return;
+    setName(saved.name);
+    setBankName(saved.bankName);
+    setClearing(saved.clearing);
+    setBankNr(saved.bankNum);
+    setRemember(true);
+  }, []);
+
+  // While the box is ticked, what is saved always matches the form
+  useEffect(() => {
+    if (remember && !saveDetails({ name, bankName, clearing, bankNum })) setRemember(false);
+  }, [remember, name, bankName, clearing, bankNum]);
+
+  function handleRememberChange(checked: boolean) {
+    setRemember(checked);
+    if (!checked) clearDetails();
+  }
 
   // Keeps digits, spaces and dashes (anything else, e.g. from pasted text, is dropped).
   // Returns null if the value has more than maxDigits digits.
@@ -50,12 +75,16 @@ export default function Home() {
   const [generatedBlob, setGeneratedBlob] = useState<Blob | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
 
+  // A finished PDF is outdated as soon as something in the form changes
+  const formVersion = useRef(0);
   useEffect(() => {
-    
-  }, [date]);
+    formVersion.current++;
+    setGeneratedBlob(null);
+  }, [name, V_Type, myntCard, bankName, clearing, bankNum, ammount, uploadedImages, purchaseDate, budgetManager, descrition]);
 
   async function handleGenerateClick() {
     setIsGenerating(true);
+    const version = formVersion.current;
     const today = new Date().toISOString().split('T')[0];
     setDate(today);
 
@@ -70,7 +99,8 @@ export default function Home() {
       } else {
         throw new Error("Incorrect V_Type");
       }
-      setGeneratedBlob(blob);
+      // Skip the PDF if the form was edited while it was being created
+      if (formVersion.current === version) setGeneratedBlob(blob);
     } catch (err) {
       console.error("PDF generation failed:", err);
     } finally {
@@ -235,6 +265,8 @@ export default function Home() {
           <div className='flex flex-row self-center items-center justify-center pt-5'>
             <input
               type="text"
+              name="name"
+              autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t.enterName}
@@ -244,8 +276,28 @@ export default function Home() {
             <Hint text={t.hint.name} />
           </div>
 
+          {(name || remember) && (
+            <div className='flex flex-col self-center items-center text-center mt-3 max-md:max-w-72'>
+              <div className='flex items-center'>
+                <label className='flex items-center gap-2 text-left cursor-pointer'>
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(e) => handleRememberChange(e.target.checked)}
+                    className="h-4 w-4 shrink-0"
+                  />
+                  {t.remember}
+                </label>
+                <Hint text={t.hint.remember} />
+              </div>
+              <p className='text-xs mt-1'>
+                {t.rememberInfo}
+              </p>
+            </div>
+          )}
+
           {name && (
-            <div className='Verificaton_Type min-w-full max-h-10 flex items-center self-center justify-around m-2 py-1 max-md:mt-6 max-md:mb-4'>
+            <div className='Verificaton_Type min-w-full max-h-10 flex items-center self-center justify-around m-2 py-1 max-md:mt-6 max-md:mb-4 max-[360px]:flex-col max-[360px]:max-h-none max-[360px]:gap-2'>
               <span className='flex items-center'>
                 <button
                   type="button"
@@ -312,36 +364,41 @@ export default function Home() {
               </div>
 
               {bankName && (
-                <div className='flex flex-row justify-center mt-1'>
-                  <input
-                    type="text"
-                    value={clearing}
-                    onChange={(e) => {
-                      const cleaned = cleanAccountInput(e.target.value, 5);
-                      if (cleaned !== null) {
-                        setClearing(cleaned);
-                      }
-                    }}
-                    placeholder={t.clearing}
-                    className="text_field max-w-1/5"
-                    //className="px-4 py-2 max-w-1/5 mr-2 border text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
-                  />
-                  <Hint text={t.hint.clearing} />
+                // Stacked on phones. From md and up the inner divs are display: contents, so it is one row
+                <div className='flex flex-col items-center gap-1 mt-1 md:flex-row md:items-stretch md:justify-center md:gap-0'>
+                  <div className='flex items-center md:contents'>
+                    <input
+                      type="text"
+                      value={clearing}
+                      onChange={(e) => {
+                        const cleaned = cleanAccountInput(e.target.value, 5);
+                        if (cleaned !== null) {
+                          setClearing(cleaned);
+                        }
+                      }}
+                      placeholder={t.clearing}
+                      className="text_field min-w-0 md:min-w-auto md:max-w-1/5"
+                      //className="px-4 py-2 max-w-1/5 mr-2 border text-center border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
+                    />
+                    <Hint text={t.hint.clearing} />
+                  </div>
 
-                  <input
-                    type="text"
-                    value={bankNum}
-                    onChange={(e) => {
-                      const cleaned = cleanAccountInput(e.target.value, 12);
-                      if (cleaned !== null) {
-                        setBankNr(cleaned);
-                      }
-                    }}
-                    placeholder={t.bankNr}
-                    className="text_field min-w-3/5"
-                    //className="px-4 py-2 min-w-3/5 border border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
-                  />
-                  <Hint text={t.hint.bankNr} />
+                  <div className='flex items-center md:contents'>
+                    <input
+                      type="text"
+                      value={bankNum}
+                      onChange={(e) => {
+                        const cleaned = cleanAccountInput(e.target.value, 12);
+                        if (cleaned !== null) {
+                          setBankNr(cleaned);
+                        }
+                      }}
+                      placeholder={t.bankNr}
+                      className="text_field min-w-0 md:min-w-3/5"
+                      //className="px-4 py-2 min-w-3/5 border border-gray-300 rounded bg-white text-gray-700 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:placeholder-gray-400"
+                    />
+                    <Hint text={t.hint.bankNr} />
+                  </div>
                 </div>
               )}
 

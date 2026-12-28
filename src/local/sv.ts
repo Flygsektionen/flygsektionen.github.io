@@ -7,6 +7,9 @@ export const sv = {
   
   enterName: "För- & efternamn",
 
+  remember: "Kom ihåg mina uppgifter på den här enheten",
+  rememberInfo: "Namn och bankuppgifter sparas bara i din webbläsare, inte hos sektionen. Bocka ur för att radera.",
+
   myntButton: "Myntverifikat",
   privatButton: "Privat verifikat",
   selectedType: "Vald typ:",
@@ -42,6 +45,7 @@ export const sv = {
   // Sätt en text till "" för att dölja den markören.
   hint: {
     name: "Ditt för- och efternamn, så som det ska stå på verifikatet.",
+    remember: "Spara bara dina egna uppgifter, och inte på en delad dator. Efter 12 månader utan användning raderas de nästa gång sidan öppnas. iPhone: lägg först till sidan på hemskärmen och fyll i där, annars rensar Safari uppgifterna efter 7 dagar.",
     myntButton: "Välj detta om du betalade med ett av sektionens Mynt-kort.",
     privatButton: "Välj detta om du betalade med egna pengar och vill få tillbaka dem till ditt bankkonto.",
     myntCard: "Det av sektionens Mynt-kort som användes vid köpet.",
