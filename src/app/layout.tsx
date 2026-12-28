@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description: "Digitalt system för skapande av verifikationer",
   icons: {
     icon: "./images/icon.svg",
+    apple: "./images/icon-180.png",
   },
 };
 
